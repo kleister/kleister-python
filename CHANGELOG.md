@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.1.3](https://github.com/kleister/kleister-python/compare/v3.1.2...v3.1.3) (2026-12-21)
+
+* automated release update [skip ci] ([e96c0b0](https://github.com/kleister/kleister-python/commit/e96c0b0f18b0085526afd5bc4457965faeaca4b9))
+* automated release update [skip ci] ([cd3269c](https://github.com/kleister/kleister-python/commit/cd3269c7dee7e1ce5cba59e76a477761ad457d0a))
+* automated release update [skip ci] ([ff71def](https://github.com/kleister/kleister-python/commit/ff71defbf9b5c2ec889d63df991293f24860a174))
+* **locks:** lock file maintenance ([136bc34](https://github.com/kleister/kleister-python/commit/136bc34fc6b10962a3a669b0731be1ab31f04dc3))
+* **locks:** lock file maintenance ([#250](https://github.com/kleister/kleister-python/issues/250)) ([53007e7](https://github.com/kleister/kleister-python/commit/53007e7794d890f947be8e4dd64c21f780da2793))
+
+### Dependencies
+
+* **mise:** update dependency poetry to v2.5.3 ([#251](https://github.com/kleister/kleister-python/issues/251)) ([77841a9](https://github.com/kleister/kleister-python/commit/77841a970690550062ea45a577f7d13ee9348d1b))
+* **mise:** update dependency prek to v0.5.12 ([#249](https://github.com/kleister/kleister-python/issues/249)) ([a8c1ae0](https://github.com/kleister/kleister-python/commit/a8c1ae006e8c332c9b0abdb5fe7fc181196366c7))
+* **mise:** update dependency prek to v0.6.2 ([#255](https://github.com/kleister/kleister-python/issues/255)) ([4a407c8](https://github.com/kleister/kleister-python/commit/4a407c855541c3025e8e9c474ff24140733f468f))
+* **mise:** update dependency python to v3.15.3 ([#252](https://github.com/kleister/kleister-python/issues/252)) ([89e6cee](https://github.com/kleister/kleister-python/commit/89e6ceeacf92821fa903d8d5d4266c48a55d5ca5))
+* **patch:** update dependency types-python-dateutil to v2.9.0.20261218 ([49c0dea](https://github.com/kleister/kleister-python/commit/49c0dead9a2489dd79ebcf6b1adde771c285c00f))
+
 ## [3.1.2](https://github.com/kleister/kleister-python/compare/v3.1.1...v3.1.2) (2026-11-23)
 
 * automated release update [skip ci] ([4937d70](https://github.com/kleister/kleister-python/commit/4937d706efbef3bae83baf16dfbd448d015cee4c))
