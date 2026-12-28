@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.4](https://github.com/kleister/kleister-python/compare/v3.1.3...v3.1.4) (2026-12-28)
+
+* **locks:** lock file maintenance ([#258](https://github.com/kleister/kleister-python/issues/258)) ([b115610](https://github.com/kleister/kleister-python/commit/b115610435e057691a325277f3545b86ce9737f5))
+
+### Dependencies
+
+* **patch:** update dependency types-python-dateutil to v2.9.0.20261223 ([#257](https://github.com/kleister/kleister-python/issues/257)) ([5cdf077](https://github.com/kleister/kleister-python/commit/5cdf0775b5ea0837ad4275ff5af7f5cd7421a73c))
+
 ## [3.1.3](https://github.com/kleister/kleister-python/compare/v3.1.2...v3.1.3) (2026-12-21)
 
 * automated release update [skip ci] ([e96c0b0](https://github.com/kleister/kleister-python/commit/e96c0b0f18b0085526afd5bc4457965faeaca4b9))
