@@ -19,8 +19,9 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from kleister.models.fabric import Fabric
 from kleister.models.forge import Forge
 from kleister.models.minecraft import Minecraft
@@ -34,7 +35,7 @@ class Build(BaseModel):
     """
     Model to represent build
     """ # noqa: E501
-    id: Optional[StrictStr] = None
+    id: Optional[Annotated[str, Field(min_length=26, strict=True, max_length=26)]] = Field(default=None, description="A ULID")
     pack: Optional[Pack] = None
     minecraft_id: Optional[StrictStr] = None
     minecraft: Optional[Minecraft] = None

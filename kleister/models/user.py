@@ -19,8 +19,9 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, SecretStr, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from kleister.models.user_auth import UserAuth
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +30,7 @@ class User(BaseModel):
     """
     Model to represent user
     """ # noqa: E501
-    id: Optional[StrictStr] = None
+    id: Optional[Annotated[str, Field(min_length=26, strict=True, max_length=26)]] = Field(default=None, description="A ULID")
     username: Optional[StrictStr] = None
     password: Optional[SecretStr] = None
     email: Optional[StrictStr] = None
@@ -37,10 +38,21 @@ class User(BaseModel):
     profile: Optional[StrictStr] = None
     admin: Optional[StrictBool] = None
     active: Optional[StrictBool] = None
+    kind: Optional[StrictStr] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     auths: Optional[List[UserAuth]] = None
-    __properties: ClassVar[List[str]] = ["id", "username", "password", "email", "fullname", "profile", "admin", "active", "created_at", "updated_at", "auths"]
+    __properties: ClassVar[List[str]] = ["id", "username", "password", "email", "fullname", "profile", "admin", "active", "kind", "created_at", "updated_at", "auths"]
+
+    @field_validator('kind')
+    def kind_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['human', 'service']):
+            raise ValueError("must be one of enum values ('human', 'service')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -75,8 +87,10 @@ class User(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "kind",
             "created_at",
             "updated_at",
             "auths",
@@ -154,6 +168,7 @@ class User(BaseModel):
             "profile": obj.get("profile"),
             "admin": obj.get("admin"),
             "active": obj.get("active"),
+            "kind": obj.get("kind"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at"),
             "auths": [UserAuth.from_dict(_item) for _item in obj["auths"]] if obj.get("auths") is not None else None

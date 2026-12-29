@@ -18,19 +18,22 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
-from typing import Any, ClassVar, Dict, List
-from kleister.models.provider import Provider
+from pydantic import BaseModel, ConfigDict, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
-class ListProviders200Response(BaseModel):
+class AuthIssuer(BaseModel):
     """
-    ListProviders200Response
+    An OpenID Connect issuer a client can sign in at
     """ # noqa: E501
-    total: StrictInt
-    providers: List[Provider]
-    __properties: ClassVar[List[str]] = ["total", "providers"]
+    name: StrictStr
+    display: Optional[StrictStr] = None
+    icon: Optional[StrictStr] = None
+    issuer: StrictStr
+    client_id: StrictStr
+    scopes: Optional[List[StrictStr]] = None
+    __properties: ClassVar[List[str]] = ["name", "display", "icon", "issuer", "client_id", "scopes"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -50,7 +53,7 @@ class ListProviders200Response(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ListProviders200Response from a JSON string"""
+        """Create an instance of AuthIssuer from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -71,18 +74,11 @@ class ListProviders200Response(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in providers (list)
-        _items = []
-        if self.providers:
-            for _item_providers in self.providers:
-                if _item_providers:
-                    _items.append(_item_providers.to_dict())
-            _dict['providers'] = _items
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ListProviders200Response from a dict"""
+        """Create an instance of AuthIssuer from a dict"""
         if obj is None:
             return None
 
@@ -90,8 +86,12 @@ class ListProviders200Response(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "total": obj.get("total"),
-            "providers": [Provider.from_dict(_item) for _item in obj["providers"]] if obj.get("providers") is not None else None
+            "name": obj.get("name"),
+            "display": obj.get("display"),
+            "icon": obj.get("icon"),
+            "issuer": obj.get("issuer"),
+            "client_id": obj.get("client_id"),
+            "scopes": obj.get("scopes")
         })
         return _obj
 

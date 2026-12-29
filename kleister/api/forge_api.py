@@ -326,7 +326,6 @@ class ForgeApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -629,7 +628,6 @@ class ForgeApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -983,7 +981,6 @@ class ForgeApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -1251,7 +1248,6 @@ class ForgeApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -1505,7 +1501,6 @@ class ForgeApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]

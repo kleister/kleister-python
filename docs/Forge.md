@@ -6,7 +6,7 @@ Model to represent forge
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] [readonly] 
+**id** | **str** | A ULID | [optional] [readonly] 
 **name** | **str** |  | [optional] 
 **minecraft** | **str** |  | [optional] 
 **created_at** | **datetime** |  | [optional] [readonly] 

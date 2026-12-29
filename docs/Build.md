@@ -6,7 +6,7 @@ Model to represent build
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] [readonly] 
+**id** | **str** | A ULID | [optional] [readonly] 
 **pack** | [**Pack**](Pack.md) |  | [optional] 
 **minecraft_id** | **str** |  | [optional] 
 **minecraft** | [**Minecraft**](Minecraft.md) |  | [optional] 
