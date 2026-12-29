@@ -18,20 +18,30 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
-class Provider(BaseModel):
+class CreateProfileTokenRequest(BaseModel):
     """
-    Model to represent auth provider
+    CreateProfileTokenRequest
     """ # noqa: E501
-    name: Optional[StrictStr] = None
-    driver: Optional[StrictStr] = None
-    display: Optional[StrictStr] = None
-    icon: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["name", "driver", "display", "icon"]
+    name: StrictStr
+    scope: Optional[StrictStr] = None
+    expires_at: Optional[datetime] = None
+    __properties: ClassVar[List[str]] = ["name", "scope", "expires_at"]
+
+    @field_validator('scope')
+    def scope_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['read', 'write']):
+            raise ValueError("must be one of enum values ('read', 'write')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -51,7 +61,7 @@ class Provider(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of Provider from a JSON string"""
+        """Create an instance of CreateProfileTokenRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -63,16 +73,8 @@ class Provider(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
-            "name",
-            "driver",
-            "display",
-            "icon",
         ])
 
         _dict = self.model_dump(
@@ -84,7 +86,7 @@ class Provider(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of Provider from a dict"""
+        """Create an instance of CreateProfileTokenRequest from a dict"""
         if obj is None:
             return None
 
@@ -93,9 +95,8 @@ class Provider(BaseModel):
 
         _obj = cls.model_validate({
             "name": obj.get("name"),
-            "driver": obj.get("driver"),
-            "display": obj.get("display"),
-            "icon": obj.get("icon")
+            "scope": obj.get("scope"),
+            "expires_at": obj.get("expires_at")
         })
         return _obj
 

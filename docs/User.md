@@ -6,7 +6,7 @@ Model to represent user
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** | A ULID | [optional] 
 **username** | **str** |  | [optional] 
 **password** | **str** |  | [optional] 
 **email** | **str** |  | [optional] 
@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **profile** | **str** |  | [optional] 
 **admin** | **bool** |  | [optional] 
 **active** | **bool** |  | [optional] 
+**kind** | **str** |  | [optional] [readonly] 
 **created_at** | **datetime** |  | [optional] [readonly] 
 **updated_at** | **datetime** |  | [optional] [readonly] 
 **auths** | [**List[UserAuth]**](UserAuth.md) |  | [optional] [readonly] 

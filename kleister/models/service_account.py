@@ -18,17 +18,24 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
-class RedirectAuthRequest(BaseModel):
+class ServiceAccount(BaseModel):
     """
-    RedirectAuthRequest
+    A non-interactive user for automation
     """ # noqa: E501
-    token: StrictStr
-    __properties: ClassVar[List[str]] = ["token"]
+    id: Annotated[str, Field(min_length=26, strict=True, max_length=26)] = Field(description="A ULID")
+    username: StrictStr
+    fullname: Optional[StrictStr] = None
+    active: StrictBool
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+    __properties: ClassVar[List[str]] = ["id", "username", "fullname", "active", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -48,7 +55,7 @@ class RedirectAuthRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of RedirectAuthRequest from a JSON string"""
+        """Create an instance of ServiceAccount from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -73,7 +80,7 @@ class RedirectAuthRequest(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of RedirectAuthRequest from a dict"""
+        """Create an instance of ServiceAccount from a dict"""
         if obj is None:
             return None
 
@@ -81,7 +88,12 @@ class RedirectAuthRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "token": obj.get("token")
+            "id": obj.get("id"),
+            "username": obj.get("username"),
+            "fullname": obj.get("fullname"),
+            "active": obj.get("active"),
+            "created_at": obj.get("created_at"),
+            "updated_at": obj.get("updated_at")
         })
         return _obj
 

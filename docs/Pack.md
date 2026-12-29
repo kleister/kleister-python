@@ -6,7 +6,7 @@ Model to represent pack
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] [readonly] 
+**id** | **str** | A ULID | [optional] [readonly] 
 **avatar** | [**PackAvatar**](PackAvatar.md) |  | [optional] 
 **slug** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 

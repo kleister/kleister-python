@@ -339,7 +339,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -645,7 +644,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -966,7 +964,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -1251,7 +1248,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -1554,7 +1550,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -1857,7 +1852,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -2160,7 +2154,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -2432,7 +2425,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -2704,7 +2696,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -3007,7 +2998,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -3310,7 +3300,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -3582,7 +3571,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -3869,7 +3857,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -4187,7 +4174,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -4541,7 +4527,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -4895,7 +4880,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -5231,7 +5215,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -5600,7 +5583,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -5954,7 +5936,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -6260,7 +6241,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -6566,7 +6546,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -6835,7 +6814,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -7119,7 +7097,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -7422,7 +7399,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]
@@ -7740,7 +7716,6 @@ class ModApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'Basic', 
             'Header', 
             'Bearer'
         ]

@@ -19,6 +19,7 @@ __version__ = "3.1.4"
 
 # Define package exports
 __all__ = [
+    "AdminApi",
     "AuthApi",
     "FabricApi",
     "ForgeApi",
@@ -29,6 +30,7 @@ __all__ = [
     "PackApi",
     "ProfileApi",
     "QuiltApi",
+    "ServiceAccountApi",
     "UserApi",
     "ApiResponse",
     "ApiClient",
@@ -39,18 +41,23 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "AccessToken",
+    "AccessTokenCreated",
     "AttachBuildToVersionRequest",
     "AttachMinecraftToBuildRequest",
-    "AuthToken",
-    "AuthVerify",
+    "AuthConfig",
+    "AuthIssuer",
     "Build",
     "BuildVersion",
     "CreateBuildRequest",
     "CreateGroupRequest",
     "CreateModRequest",
     "CreatePackRequest",
+    "CreateProfileTokenRequest",
+    "CreateServiceAccountRequest",
     "CreateUserRequest",
     "CreateVersionRequest",
+    "DeadLetter",
     "DeleteGroupFromModRequest",
     "DeleteGroupFromPackRequest",
     "DeletePackFromGroupRequest",
@@ -62,6 +69,7 @@ __all__ = [
     "GroupPack",
     "ListBuildVersions200Response",
     "ListBuilds200Response",
+    "ListDeadLetters200Response",
     "ListFabricBuilds200Response",
     "ListFabrics200Response",
     "ListForgeBuilds200Response",
@@ -80,16 +88,16 @@ __all__ = [
     "ListPackGroups200Response",
     "ListPackUsers200Response",
     "ListPacks200Response",
-    "ListProviders200Response",
+    "ListProfileTokens200Response",
     "ListQuiltBuilds200Response",
     "ListQuilts200Response",
+    "ListServiceAccounts200Response",
     "ListUserGroups200Response",
     "ListUserMods200Response",
     "ListUserPacks200Response",
     "ListUsers200Response",
     "ListVersionBuilds200Response",
     "ListVersions200Response",
-    "LoginAuthRequest",
     "Minecraft",
     "Mod",
     "ModAvatar",
@@ -102,10 +110,10 @@ __all__ = [
     "PermitPackGroupRequest",
     "PermitPackUserRequest",
     "Profile",
-    "Provider",
     "Quilt",
-    "RedirectAuthRequest",
+    "ServiceAccount",
     "UpdateProfileRequest",
+    "UpdateServiceAccountRequest",
     "UpdateUserRequest",
     "User",
     "UserAuth",
@@ -118,6 +126,7 @@ __all__ = [
 ]
 
 # import apis into sdk package
+from kleister.api.admin_api import AdminApi as AdminApi
 from kleister.api.auth_api import AuthApi as AuthApi
 from kleister.api.fabric_api import FabricApi as FabricApi
 from kleister.api.forge_api import ForgeApi as ForgeApi
@@ -128,6 +137,7 @@ from kleister.api.neoforge_api import NeoforgeApi as NeoforgeApi
 from kleister.api.pack_api import PackApi as PackApi
 from kleister.api.profile_api import ProfileApi as ProfileApi
 from kleister.api.quilt_api import QuiltApi as QuiltApi
+from kleister.api.service_account_api import ServiceAccountApi as ServiceAccountApi
 from kleister.api.user_api import UserApi as UserApi
 
 # import ApiClient
@@ -142,18 +152,23 @@ from kleister.exceptions import ApiAttributeError as ApiAttributeError
 from kleister.exceptions import ApiException as ApiException
 
 # import models into sdk package
+from kleister.models.access_token import AccessToken as AccessToken
+from kleister.models.access_token_created import AccessTokenCreated as AccessTokenCreated
 from kleister.models.attach_build_to_version_request import AttachBuildToVersionRequest as AttachBuildToVersionRequest
 from kleister.models.attach_minecraft_to_build_request import AttachMinecraftToBuildRequest as AttachMinecraftToBuildRequest
-from kleister.models.auth_token import AuthToken as AuthToken
-from kleister.models.auth_verify import AuthVerify as AuthVerify
+from kleister.models.auth_config import AuthConfig as AuthConfig
+from kleister.models.auth_issuer import AuthIssuer as AuthIssuer
 from kleister.models.build import Build as Build
 from kleister.models.build_version import BuildVersion as BuildVersion
 from kleister.models.create_build_request import CreateBuildRequest as CreateBuildRequest
 from kleister.models.create_group_request import CreateGroupRequest as CreateGroupRequest
 from kleister.models.create_mod_request import CreateModRequest as CreateModRequest
 from kleister.models.create_pack_request import CreatePackRequest as CreatePackRequest
+from kleister.models.create_profile_token_request import CreateProfileTokenRequest as CreateProfileTokenRequest
+from kleister.models.create_service_account_request import CreateServiceAccountRequest as CreateServiceAccountRequest
 from kleister.models.create_user_request import CreateUserRequest as CreateUserRequest
 from kleister.models.create_version_request import CreateVersionRequest as CreateVersionRequest
+from kleister.models.dead_letter import DeadLetter as DeadLetter
 from kleister.models.delete_group_from_mod_request import DeleteGroupFromModRequest as DeleteGroupFromModRequest
 from kleister.models.delete_group_from_pack_request import DeleteGroupFromPackRequest as DeleteGroupFromPackRequest
 from kleister.models.delete_pack_from_group_request import DeletePackFromGroupRequest as DeletePackFromGroupRequest
@@ -165,6 +180,7 @@ from kleister.models.group_mod import GroupMod as GroupMod
 from kleister.models.group_pack import GroupPack as GroupPack
 from kleister.models.list_build_versions200_response import ListBuildVersions200Response as ListBuildVersions200Response
 from kleister.models.list_builds200_response import ListBuilds200Response as ListBuilds200Response
+from kleister.models.list_dead_letters200_response import ListDeadLetters200Response as ListDeadLetters200Response
 from kleister.models.list_fabric_builds200_response import ListFabricBuilds200Response as ListFabricBuilds200Response
 from kleister.models.list_fabrics200_response import ListFabrics200Response as ListFabrics200Response
 from kleister.models.list_forge_builds200_response import ListForgeBuilds200Response as ListForgeBuilds200Response
@@ -183,16 +199,16 @@ from kleister.models.list_neoforges200_response import ListNeoforges200Response 
 from kleister.models.list_pack_groups200_response import ListPackGroups200Response as ListPackGroups200Response
 from kleister.models.list_pack_users200_response import ListPackUsers200Response as ListPackUsers200Response
 from kleister.models.list_packs200_response import ListPacks200Response as ListPacks200Response
-from kleister.models.list_providers200_response import ListProviders200Response as ListProviders200Response
+from kleister.models.list_profile_tokens200_response import ListProfileTokens200Response as ListProfileTokens200Response
 from kleister.models.list_quilt_builds200_response import ListQuiltBuilds200Response as ListQuiltBuilds200Response
 from kleister.models.list_quilts200_response import ListQuilts200Response as ListQuilts200Response
+from kleister.models.list_service_accounts200_response import ListServiceAccounts200Response as ListServiceAccounts200Response
 from kleister.models.list_user_groups200_response import ListUserGroups200Response as ListUserGroups200Response
 from kleister.models.list_user_mods200_response import ListUserMods200Response as ListUserMods200Response
 from kleister.models.list_user_packs200_response import ListUserPacks200Response as ListUserPacks200Response
 from kleister.models.list_users200_response import ListUsers200Response as ListUsers200Response
 from kleister.models.list_version_builds200_response import ListVersionBuilds200Response as ListVersionBuilds200Response
 from kleister.models.list_versions200_response import ListVersions200Response as ListVersions200Response
-from kleister.models.login_auth_request import LoginAuthRequest as LoginAuthRequest
 from kleister.models.minecraft import Minecraft as Minecraft
 from kleister.models.mod import Mod as Mod
 from kleister.models.mod_avatar import ModAvatar as ModAvatar
@@ -205,10 +221,10 @@ from kleister.models.permit_group_pack_request import PermitGroupPackRequest as 
 from kleister.models.permit_pack_group_request import PermitPackGroupRequest as PermitPackGroupRequest
 from kleister.models.permit_pack_user_request import PermitPackUserRequest as PermitPackUserRequest
 from kleister.models.profile import Profile as Profile
-from kleister.models.provider import Provider as Provider
 from kleister.models.quilt import Quilt as Quilt
-from kleister.models.redirect_auth_request import RedirectAuthRequest as RedirectAuthRequest
+from kleister.models.service_account import ServiceAccount as ServiceAccount
 from kleister.models.update_profile_request import UpdateProfileRequest as UpdateProfileRequest
+from kleister.models.update_service_account_request import UpdateServiceAccountRequest as UpdateServiceAccountRequest
 from kleister.models.update_user_request import UpdateUserRequest as UpdateUserRequest
 from kleister.models.user import User as User
 from kleister.models.user_auth import UserAuth as UserAuth
